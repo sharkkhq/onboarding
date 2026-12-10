@@ -163,7 +163,7 @@ local function apply_scale_ui(idx)
     current_scale_idx = idx
     local lbl = scale_labels[idx + 1] or "100% (1.0x)"
     local bdg = scale_badges[idx + 1] or "1.0x"
-    ui_set_text("scale-preview-lbl", "Active scale: " .. lbl .. " — Inter & GVEC v1 vectors")
+    ui_set_text("scale-preview-lbl", "Active scale: " .. lbl .. " — Inter & VEX v1 vectors")
     ui_set_text("scale-badge", bdg)
 end
 

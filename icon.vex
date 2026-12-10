@@ -1,4 +1,4 @@
-gvec 1
+vex 1
 canvas 64 64
 
 // Ground shadow matching elementary OS 8 icon style
@@ -60,7 +60,7 @@ path
     cubic 20.5 25.5 43.5 25.5 48.5 34.5
 end
 
-// Soft shadow beneath Rayquaza rising crest
+// Soft shadow beneath Emerald rising crest
 fill #002E9940
 stroke none
 path
@@ -73,7 +73,7 @@ path
     close
 end
 
-// Crisp white Rayquaza delta crest
+// Crisp white Emerald delta crest
 fill @g_crest
 stroke none
 path

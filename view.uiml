@@ -6,12 +6,12 @@
     <overlay>
         <box class="wizard-root">
             <stack id="wizard-stack" active="page-1">
-                <!-- Page 1: Welcome to Groudon OS -->
+                <!-- Page 1: Welcome to Ruby -->
                 <box id="page-1" class="wizard-page">
-                    <vector src="icon.gvec" width="64" height="64"/>
-                    <label class="title-1 centered">Welcome to Groudon OS</label>
+                    <vector src="icon.vex" width="64" height="64"/>
+                    <label class="title-1 centered">Welcome to Ruby</label>
                     <box class="copy-block">
-                        <label class="subtitle centered">A calm, fast desktop running on the Rayquaza compositor.</label>
+                        <label class="subtitle centered">A calm, fast desktop running on Emerald Desktop.</label>
                         <label class="subtitle centered">Tailor your style, display scale, and dock in a few quick steps.</label>
                     </box>
                     <box class="row feature-row">
@@ -191,7 +191,7 @@
                             <icon name="applications-system" size="28"/>
                             <box class="tight grow-col">
                                 <label class="title-3">Crisp Retina Typography</label>
-                                <label id="scale-preview-lbl" class="caption">Active scale: 100% (1.0x) — Inter &amp; GVEC v1 vectors</label>
+                                <label id="scale-preview-lbl" class="caption">Active scale: 100% (1.0x) — Inter &amp; VEX v1 vectors</label>
                             </box>
                             <label id="scale-badge" class="badge">1.0x</label>
                         </box>

@@ -1,10 +1,10 @@
 name = "Welcome"
-identifier = "groudon.onboarding"
-summary = "First-run welcome and personalization assistant for Groudon OS"
+identifier = "ruby.onboarding"
+summary = "First-run welcome and personalization assistant for Ruby OS"
 category = "System"
 runtime = "kahlua"
 entry = "main.lua"
 view = "view.uiml"
 style = "style.css"
-icon = "icon.gvec"
+icon = "icon.vex"
 permissions = ["system_settings"]
