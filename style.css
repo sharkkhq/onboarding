@@ -527,10 +527,13 @@ header-bar.flat {
     border-radius: 6pt;
 }
 
-.scale-active {
+button.scale-btn.scale-active,
+button.scale-btn.scale-active:hover,
+button.scale-btn.scale-active:active {
     background: @accent-bg;
     color: @accent-text;
     border: 1pt @accent-border;
+    inner-highlight: none;
     font-weight: semibold;
 }
 
@@ -702,7 +705,8 @@ header-bar.flat {
     min-height: 60pt;
     padding: 0pt 18pt;
     border-top: 1pt @border-subtle;
-    background: @window-bg;
+    background: @sidebar-bg;
+    inner-highlight: 1pt @inner-highlight;
 }
 
 .bar-side-left {
