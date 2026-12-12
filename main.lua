@@ -23,75 +23,19 @@ local scale_labels = {
 }
 local scale_badges = { "1.0x", "1.25x", "1.5x", "2.0x" }
 
-local function has_mod(mods, bit)
-    if mods == nil then
-        return false
-    end
-    return (math.floor(mods / bit) % 2) == 1
-end
-
-local function is_light_yellow()
-    return current_theme == 0 and current_accent == 5
-end
-
-local function refresh_yellow_overrides()
-    local ly = is_light_yellow()
-
-    if ly then
-        ui_add_class("card-light", "style-card-active-yellow")
-    else
-        ui_remove_class("card-light", "style-card-active-yellow")
-    end
-    ui_remove_class("card-dark", "style-card-active-yellow")
-
-    for i = 0, 7 do
-        local ring_id = "swatch-ring-" .. tostring(i)
-        if ly and i == current_accent then
-            ui_add_class(ring_id, "swatch-ring-active-yellow")
-        else
-            ui_remove_class(ring_id, "swatch-ring-active-yellow")
-        end
-    end
-
-    for i = 1, TOTAL_PAGES do
-        local dot_id = "dot-" .. tostring(i)
-        if ly and i == current_page then
-            ui_add_class(dot_id, "dot-active-yellow")
-        else
-            ui_remove_class(dot_id, "dot-active-yellow")
-        end
-    end
-end
-
 local function update_chrome()
     ui_set_active("wizard-stack", "page-" .. tostring(current_page))
 
-    if current_page == 1 then
-        ui_remove_class("btn-skip", "hidden")
-        ui_add_class("btn-prev", "hidden")
-    else
-        ui_add_class("btn-skip", "hidden")
-        ui_remove_class("btn-prev", "hidden")
-    end
-
-    if current_page == TOTAL_PAGES then
-        ui_add_class("btn-next", "hidden")
-        ui_remove_class("btn-finish", "hidden")
-    else
-        ui_remove_class("btn-next", "hidden")
-        ui_add_class("btn-finish", "hidden")
-    end
+    local on_first = (current_page == 1)
+    local on_last = (current_page == TOTAL_PAGES)
+    ui_set_class("btn-skip", "hidden", not on_first)
+    ui_set_class("btn-prev", "hidden", on_first)
+    ui_set_class("btn-next", "hidden", on_last)
+    ui_set_class("btn-finish", "hidden", not on_last)
 
     for i = 1, TOTAL_PAGES do
-        local dot_id = "dot-" .. tostring(i)
-        if i == current_page then
-            ui_add_class(dot_id, "dot-active")
-        else
-            ui_remove_class(dot_id, "dot-active")
-        end
+        ui_set_class("dot-" .. tostring(i), "dot-active", i == current_page)
     end
-
-    refresh_yellow_overrides()
 end
 
 local function goto_page(p)
@@ -120,33 +64,22 @@ end
 local function apply_theme_ui(t)
     if t ~= 1 then t = 0 end
     current_theme = t
-    if t == 1 then
-        ui_remove_class("card-light", "style-card-active")
-        ui_add_class("card-dark", "style-card-active")
-    else
-        ui_remove_class("card-dark", "style-card-active")
-        ui_add_class("card-light", "style-card-active")
-    end
-    refresh_yellow_overrides()
+    ui_set_class("card-light", "style-card-active", t == 0)
+    ui_set_class("card-dark", "style-card-active", t == 1)
 end
 
-local function apply_accent_ui(idx)
+local function apply_accent_ui(idx, accent_name)
     if idx == nil or idx < 0 or idx > 7 then
         idx = 0
     end
     for i = 0, 7 do
-        local ring_id = "swatch-ring-" .. tostring(i)
-        if i == idx then
-            ui_add_class(ring_id, "swatch-ring-active")
-            ui_remove_class("accent-dot-" .. tostring(i), "hidden")
-        else
-            ui_remove_class(ring_id, "swatch-ring-active")
-            ui_add_class("accent-dot-" .. tostring(i), "hidden")
-        end
+        local active = (i == idx)
+        ui_set_class("swatch-ring-" .. tostring(i), "swatch-ring-active", active)
+        ui_set_class("accent-dot-" .. tostring(i), "hidden", not active)
     end
     current_accent = idx
-    ui_set_text("accent-readout", "Accent Color: " .. (accent_names[idx + 1] or "Blue"))
-    refresh_yellow_overrides()
+    local name = (accent_name ~= nil and accent_name ~= "") and accent_name or (accent_names[idx + 1] or "Blue")
+    ui_set_text("accent-readout", "Accent Color: " .. name)
 end
 
 local function apply_scale_ui(idx)
@@ -154,11 +87,7 @@ local function apply_scale_ui(idx)
         idx = 0
     end
     for i = 0, 3 do
-        if i == idx then
-            ui_add_class("scale-" .. tostring(i), "scale-active")
-        else
-            ui_remove_class("scale-" .. tostring(i), "scale-active")
-        end
+        ui_set_class("scale-" .. tostring(i), "scale-active", i == idx)
     end
     current_scale_idx = idx
     local lbl = scale_labels[idx + 1] or "100% (1.0x)"
@@ -228,7 +157,7 @@ local function select_scale(idx)
 end
 
 local function finish_onboarding()
-    ui_set_prefs(night_light, -1, dock_intellihide, 1, -1, -1)
+    ui_set_prefs(-1, -1, -1, 1, -1, -1)
     ui_close()
 end
 
@@ -310,22 +239,23 @@ end
 
 -- Page 5: Quick launch handlers
 function on_open_settings()
-    ui_set_prefs(night_light, -1, dock_intellihide, 1, -1, -1)
+    ui_set_prefs(-1, -1, -1, 1, -1, -1)
     ui_launch_app("/Applications/Settings.app")
     ui_close()
 end
 
 function on_open_showcase()
-    ui_set_prefs(night_light, -1, dock_intellihide, 1, -1, -1)
+    ui_set_prefs(-1, -1, -1, 1, -1, -1)
     ui_launch_app("/Applications/Showcase.app")
     ui_close()
 end
 
 -- Keyboard arbitration (MOD_SHIFT=1, MOD_CTRL=4, MOD_ALT=8, MOD_SUPER=16)
 function on_key(key, mods)
-    local ctrl = has_mod(mods, 4)
-    local alt = has_mod(mods, 8)
-    local super = has_mod(mods, 16)
+    local m = mods or 0
+    local ctrl = (m & MOD_CTRL) ~= 0
+    local alt = (m & MOD_ALT) ~= 0
+    local super = (m & MOD_SUPER) ~= 0
     local no_mods = (not ctrl) and (not alt) and (not super)
 
     if alt and key == "right" then
@@ -375,7 +305,7 @@ local function sync_appearance_from_desktop()
         apply_theme_ui(info.theme)
     end
     if info.accent ~= nil then
-        apply_accent_ui(info.accent)
+        apply_accent_ui(info.accent, info.accent_name)
     end
     if info.scale_q16 ~= nil and info.scale_q16 > 0 then
         apply_scale_ui(scale_q16_to_idx(info.scale_q16))

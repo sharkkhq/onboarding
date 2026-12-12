@@ -106,13 +106,7 @@ header-bar.flat {
 
 .style-card-active,
 .style-card-active:hover {
-    border: 2pt @accent;
-    padding: 9pt 9pt 7pt 9pt;
-}
-
-.style-card-active-yellow,
-.style-card-active-yellow:hover {
-    border: 2pt #C98800;
+    border: 2pt @accent-strong;
     padding: 9pt 9pt 7pt 9pt;
 }
 
@@ -451,12 +445,7 @@ header-bar.flat {
 
 .swatch-ring-active,
 .swatch-ring-active:hover {
-    border: 2pt @accent;
-}
-
-.swatch-ring-active-yellow,
-.swatch-ring-active-yellow:hover {
-    border: 2pt #C98800;
+    border: 2pt @accent-strong;
 }
 
 .swatch {
@@ -748,9 +737,5 @@ button.scale-btn.scale-active:active {
     width: 18pt;
     height: 6pt;
     border-radius: 3pt;
-    background: @accent;
-}
-
-.dot-active-yellow {
-    background: #C98800;
+    background: @accent-strong;
 }
