@@ -112,6 +112,19 @@ local function load_style_wallpapers()
     ui_load_media("onb-dark-cv", WP_DARK, 360, 210, "cover")
 end
 
+local _onboarding_menu_ready = false
+
+local function sync_steps_menu()
+    if not _onboarding_menu_ready or not (app and app.menu_set) then
+        return
+    end
+    for i = 1, TOTAL_PAGES do
+        app:menu_set("steps.step_" .. tostring(i), { checked = (i == current_page) })
+    end
+    app:menu_set("steps.prev", { enabled = (current_page > 1) })
+    app:menu_set("steps.next", { enabled = (current_page < TOTAL_PAGES) })
+end
+
 local function update_chrome()
     ui_set_active("wizard-stack", "page-" .. tostring(current_page))
 
@@ -125,6 +138,7 @@ local function update_chrome()
     for i = 1, TOTAL_PAGES do
         ui_set_class("dot-" .. tostring(i), "dot-active", i == current_page)
     end
+    sync_steps_menu()
 end
 
 local function goto_page(p)
@@ -444,3 +458,45 @@ apply_dock_ui(dock_intellihide)
 apply_night_ui(night_light)
 sync_appearance_from_desktop()
 update_chrome()
+
+-- ---- Minimal Wizard Global Menu Bar for Welcome (Onboarding.app) ----
+if app and app.menu then
+    app:menu({
+        resizable = false,
+        single_window = true,
+        about = {
+            title = "About Welcome",
+            body = "Welcome to Ruby OS\n\nFirst-run setup assistant for personalizing your desktop style, accent color, display scale, dock behavior, and Night Light.",
+        },
+        help = {
+            title = "Welcome Setup Guide",
+            sections = {
+                { heading = "Personalize Ruby OS", body = "Step through Welcome, Choose Your Look, Display & Scale, and Dock & Night Light to configure your desktop. Every choice applies immediately and saves to /Settings/desktop.toml." },
+                { heading = "Navigation", body = "Use the Steps menu, the indicator dots, or the Left/Right and Alt+Left/Alt+Right keys to move between pages. Press Enter to advance or finish setup." },
+            },
+        },
+        standard = {
+            preferences = false,
+            edit = false,
+            view = false,
+        },
+        menus = {
+            {
+                id = "steps",
+                title = "Steps",
+                items = {
+                    { id = "step_1", label = "Welcome",            checked = true, on_action = on_dot_1 },
+                    { id = "step_2", label = "Choose Your Look",   on_action = on_dot_2 },
+                    { id = "step_3", label = "Display & Scale",    on_action = on_dot_3 },
+                    { id = "step_4", label = "Dock & Night Light", on_action = on_dot_4 },
+                    { id = "step_5", label = "Ready to Go",        on_action = on_dot_5 },
+                    { separator = true },
+                    { id = "prev",   label = "Previous Step", shortcut = "Alt+Left",  enabled = false, on_action = on_prev },
+                    { id = "next",   label = "Next Step",     shortcut = "Alt+Right", enabled = true,  on_action = on_next },
+                },
+            },
+        },
+    })
+    _onboarding_menu_ready = true
+    sync_steps_menu()
+end
