@@ -34,7 +34,7 @@
                 </box>
 
                 <!-- Page 2: Choose Your Look -->
-                <box id="page-2" class="wizard-page">
+                <box id="page-2" class="wizard-page wizard-page-look">
                     <label class="title-1 centered">Choose Your Look</label>
                     <label class="subtitle centered">Pick a light or dark style and your favorite accent color.</label>
 
@@ -44,25 +44,50 @@
                                 <box class="row thumb-bar thumb-bar-light">
                                     <box class="thumb-bar-pill thumb-bar-pill-light"/>
                                     <box class="thumb-bar-clock thumb-bar-pill-light"/>
-                                    <box class="thumb-bar-ind thumb-bar-pill-light"/>
+                                    <box class="row thumb-bar-dots">
+                                        <box class="thumb-bar-dot thumb-bar-pill-light"/>
+                                        <box class="thumb-bar-dot thumb-bar-pill-light"/>
+                                        <box class="thumb-bar-dot thumb-bar-pill-light"/>
+                                    </box>
                                 </box>
                                 <box class="row thumb-stage">
                                     <box class="thumb-win-back thumb-win-back-light">
                                         <box class="thumb-back-hdr thumb-back-hdr-light"/>
                                         <box class="thumb-back-body">
-                                            <box class="thumb-back-line"/>
-                                            <box class="thumb-back-line-short"/>
+                                            <box class="thumb-back-line thumb-back-line-light"/>
+                                            <box class="thumb-back-line-short thumb-back-line-short-light"/>
                                         </box>
                                     </box>
                                     <box class="thumb-win thumb-win-light">
                                         <box class="row thumb-hdr thumb-hdr-light">
                                             <box class="thumb-close-dot thumb-close-dot-light"/>
-                                            <box class="thumb-hdr-pill thumb-accent"/>
+                                            <box class="thumb-hdr-title thumb-hdr-title-light"/>
+                                            <box class="thumb-max-dot thumb-close-dot-light"/>
                                         </box>
-                                        <box class="thumb-body">
-                                            <box class="thumb-line thumb-line-light"/>
-                                            <box class="thumb-line-mid thumb-line-light"/>
-                                            <box class="thumb-line-short thumb-accent"/>
+                                        <box class="row thumb-win-body">
+                                            <box class="thumb-sidebar thumb-sidebar-light">
+                                                <box class="thumb-side-active">
+                                                    <box class="thumb-side-bar thumb-accent"/>
+                                                </box>
+                                                <box class="thumb-side-item">
+                                                    <box class="thumb-side-bar thumb-line-light"/>
+                                                </box>
+                                                <box class="thumb-side-item">
+                                                    <box class="thumb-side-bar thumb-line-light"/>
+                                                </box>
+                                            </box>
+                                            <box class="thumb-content">
+                                                <box class="thumb-lines">
+                                                    <box class="thumb-line thumb-line-light"/>
+                                                    <box class="thumb-line-mid thumb-line-light"/>
+                                                </box>
+                                                <box class="row thumb-controls">
+                                                    <box class="thumb-toggle">
+                                                        <box class="thumb-toggle-knob"/>
+                                                    </box>
+                                                    <box class="thumb-btn"/>
+                                                </box>
+                                            </box>
                                         </box>
                                     </box>
                                     <box class="thumb-pop thumb-pop-light">
@@ -72,11 +97,22 @@
                                     </box>
                                 </box>
                                 <box class="row thumb-dock thumb-dock-light">
-                                    <box class="thumb-app thumb-app-blue"/>
-                                    <box class="thumb-app thumb-app-green"/>
-                                    <box class="thumb-app thumb-app-orange"/>
-                                    <box class="thumb-app thumb-app-purple"/>
-                                    <box class="thumb-app thumb-app-pink"/>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-blue"/>
+                                        <box class="thumb-running-dot"/>
+                                    </box>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-green"/>
+                                    </box>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-orange"/>
+                                    </box>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-purple"/>
+                                    </box>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-pink"/>
+                                    </box>
                                 </box>
                             </box>
                             <label class="style-card-title centered">Light</label>
@@ -87,25 +123,50 @@
                                 <box class="row thumb-bar thumb-bar-dark">
                                     <box class="thumb-bar-pill thumb-bar-pill-dark"/>
                                     <box class="thumb-bar-clock thumb-bar-pill-dark"/>
-                                    <box class="thumb-bar-ind thumb-bar-pill-dark"/>
+                                    <box class="row thumb-bar-dots">
+                                        <box class="thumb-bar-dot thumb-bar-pill-dark"/>
+                                        <box class="thumb-bar-dot thumb-bar-pill-dark"/>
+                                        <box class="thumb-bar-dot thumb-bar-pill-dark"/>
+                                    </box>
                                 </box>
                                 <box class="row thumb-stage">
                                     <box class="thumb-win-back thumb-win-back-dark">
                                         <box class="thumb-back-hdr thumb-back-hdr-dark"/>
                                         <box class="thumb-back-body">
-                                            <box class="thumb-back-line"/>
-                                            <box class="thumb-back-line-short"/>
+                                            <box class="thumb-back-line thumb-back-line-dark"/>
+                                            <box class="thumb-back-line-short thumb-back-line-short-dark"/>
                                         </box>
                                     </box>
                                     <box class="thumb-win thumb-win-dark">
                                         <box class="row thumb-hdr thumb-hdr-dark">
                                             <box class="thumb-close-dot thumb-close-dot-dark"/>
-                                            <box class="thumb-hdr-pill thumb-accent"/>
+                                            <box class="thumb-hdr-title thumb-hdr-title-dark"/>
+                                            <box class="thumb-max-dot thumb-close-dot-dark"/>
                                         </box>
-                                        <box class="thumb-body">
-                                            <box class="thumb-line thumb-line-dark"/>
-                                            <box class="thumb-line-mid thumb-line-dark"/>
-                                            <box class="thumb-line-short thumb-accent"/>
+                                        <box class="row thumb-win-body">
+                                            <box class="thumb-sidebar thumb-sidebar-dark">
+                                                <box class="thumb-side-active">
+                                                    <box class="thumb-side-bar thumb-accent"/>
+                                                </box>
+                                                <box class="thumb-side-item">
+                                                    <box class="thumb-side-bar thumb-line-dark"/>
+                                                </box>
+                                                <box class="thumb-side-item">
+                                                    <box class="thumb-side-bar thumb-line-dark"/>
+                                                </box>
+                                            </box>
+                                            <box class="thumb-content">
+                                                <box class="thumb-lines">
+                                                    <box class="thumb-line thumb-line-dark"/>
+                                                    <box class="thumb-line-mid thumb-line-dark"/>
+                                                </box>
+                                                <box class="row thumb-controls">
+                                                    <box class="thumb-toggle">
+                                                        <box class="thumb-toggle-knob"/>
+                                                    </box>
+                                                    <box class="thumb-btn"/>
+                                                </box>
+                                            </box>
                                         </box>
                                     </box>
                                     <box class="thumb-pop thumb-pop-dark">
@@ -115,11 +176,22 @@
                                     </box>
                                 </box>
                                 <box class="row thumb-dock thumb-dock-dark">
-                                    <box class="thumb-app thumb-app-blue"/>
-                                    <box class="thumb-app thumb-app-green"/>
-                                    <box class="thumb-app thumb-app-orange"/>
-                                    <box class="thumb-app thumb-app-purple"/>
-                                    <box class="thumb-app thumb-app-pink"/>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-blue"/>
+                                        <box class="thumb-running-dot"/>
+                                    </box>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-green"/>
+                                    </box>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-orange"/>
+                                    </box>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-purple"/>
+                                    </box>
+                                    <box class="thumb-app-slot">
+                                        <box class="thumb-app thumb-app-pink"/>
+                                    </box>
                                 </box>
                             </box>
                             <label class="style-card-title centered">Dark</label>
@@ -174,8 +246,8 @@
                 </box>
 
                 <!-- Page 3: Display & Scale -->
-                <box id="page-3" class="wizard-page">
-                    <icon name="preferences-desktop-display" size="64"/>
+                <box id="page-3" class="wizard-page wizard-page-scale">
+                    <icon name="preferences-desktop-display" size="48"/>
                     <label class="title-1 centered">Display &amp; Scale</label>
                     <label id="sys-readout" class="subtitle centered">Choose how large text and controls appear on screen.</label>
 
@@ -187,35 +259,67 @@
                     </box>
 
                     <box class="preview-card">
-                        <box class="row spaced">
-                            <icon name="applications-system" size="28"/>
-                            <box class="tight grow-col">
-                                <label class="title-3">Preview</label>
-                                <label id="scale-preview-lbl" class="caption">Display scale: 100%</label>
+                        <box class="row between preview-header">
+                            <label class="title-3">Preview</label>
+                            <box class="row scale-meta">
+                                <label id="scale-preview-lbl" class="caption">100%</label>
+                                <label id="scale-badge" class="badge">1.0x</label>
                             </box>
-                            <label id="scale-badge" class="badge">1.0x</label>
+                        </box>
+                        <box class="scale-viewport">
+                            <box id="scale-demo-win" class="scale-demo-win sc-100">
+                                <box id="scale-demo-hdr" class="row scale-demo-hdr sc-100">
+                                    <box class="scale-demo-dot"/>
+                                    <label id="scale-demo-title" class="scale-demo-title sc-100">Documents</label>
+                                </box>
+                                <box class="row between scale-demo-content">
+                                    <label id="scale-demo-body" class="scale-demo-body sc-100">Text and buttons scale crisply.</label>
+                                    <button id="scale-demo-btn" class="suggested scale-demo-btn sc-100">Save</button>
+                                </box>
+                            </box>
                         </box>
                     </box>
                 </box>
 
                 <!-- Page 4: Dock & Night Light -->
                 <box id="page-4" class="wizard-page wizard-page-ergo">
-                    <icon name="system-software-install" size="48"/>
+                    <icon name="system-software-install" size="40"/>
                     <label class="title-1 centered">Dock &amp; Night Light</label>
                     <box class="copy-block">
                         <label class="subtitle centered">Drag apps to the dock to pin them, and adjust comfort settings below.</label>
                     </box>
 
-                    <box class="night-banner">
-                        <box class="night-sun-medallion">
-                            <icon name="weather-clear-night-symbolic" size="22"/>
+                    <box id="ergo-stage" class="ergo-stage ergo-day">
+                        <box class="row ergo-topbar">
+                            <label class="ergo-bar-text">Applications</label>
+                            <label class="ergo-bar-text">14:30</label>
+                            <label id="ergo-temp-pill" class="ergo-temp-pill">Daylight</label>
                         </box>
-                        <box class="tight grow-col">
-                            <label class="night-banner-title">Evening Comfort</label>
-                            <label class="night-banner-sub">Uses warmer colors to reduce eye strain at night</label>
+                        <box class="ergo-mid">
+                            <box id="ergo-win" class="ergo-win ergo-win-expanded">
+                                <box id="ergo-win-hdr" class="row ergo-win-hdr">
+                                    <box class="ergo-win-dot"/>
+                                    <box class="ergo-win-title-bar"/>
+                                    <box class="ergo-win-dot"/>
+                                </box>
+                                <box class="row ergo-win-body">
+                                    <box class="ergo-win-lines">
+                                        <box class="ergo-line-long"/>
+                                        <box class="ergo-line-short"/>
+                                    </box>
+                                    <box class="ergo-win-btn"/>
+                                </box>
+                            </box>
                         </box>
-                        <box class="night-temp-pill">
-                            <label class="night-temp-text">Warm</label>
+                        <box class="row ergo-dock-wrap">
+                            <box id="ergo-dock" class="row ergo-dock ergo-dock-hidden">
+                                <box class="ergo-app thumb-app-blue"/>
+                                <box class="ergo-app thumb-app-green"/>
+                                <box class="ergo-app thumb-app-orange"/>
+                                <box class="ergo-app thumb-app-purple"/>
+                                <box class="ergo-app thumb-app-pink"/>
+                            </box>
+                            <label id="ergo-dock-state" class="ergo-dock-state">Auto-hides</label>
                         </box>
                     </box>
 

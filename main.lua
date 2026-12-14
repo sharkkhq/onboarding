@@ -22,6 +22,14 @@ local scale_labels = {
     "200%"
 }
 local scale_badges = { "1.0x", "1.25x", "1.5x", "2.0x" }
+local scale_classes = { "sc-100", "sc-125", "sc-150", "sc-200" }
+local scale_demo_ids = {
+    "scale-demo-win",
+    "scale-demo-hdr",
+    "scale-demo-title",
+    "scale-demo-body",
+    "scale-demo-btn"
+}
 
 local function update_chrome()
     ui_set_active("wizard-stack", "page-" .. tostring(current_page))
@@ -92,8 +100,17 @@ local function apply_scale_ui(idx)
     current_scale_idx = idx
     local lbl = scale_labels[idx + 1] or "100%"
     local bdg = scale_badges[idx + 1] or "1.0x"
-    ui_set_text("scale-preview-lbl", "Display scale: " .. lbl)
+    local active_cls = scale_classes[idx + 1] or "sc-100"
+    ui_set_text("scale-preview-lbl", lbl)
     ui_set_text("scale-badge", bdg)
+
+    for j = 1, #scale_demo_ids do
+        local node_id = scale_demo_ids[j]
+        for k = 1, #scale_classes do
+            ui_set_class(node_id, scale_classes[k], false)
+        end
+        ui_set_class(node_id, active_cls, true)
+    end
 end
 
 local function apply_dock_ui(val)
@@ -102,10 +119,16 @@ local function apply_dock_ui(val)
         dock_intellihide = 1
         ui_set_checked("sw-dock", true)
         ui_set_text("dock-pref-desc", "Automatically hide the dock when a window overlaps it")
+        ui_set_class("ergo-dock", "ergo-dock-hidden", true)
+        ui_set_class("ergo-win", "ergo-win-expanded", true)
+        ui_set_text("ergo-dock-state", "Auto-hides")
     else
         dock_intellihide = 0
         ui_set_checked("sw-dock", false)
         ui_set_text("dock-pref-desc", "Keep the dock visible along the bottom edge")
+        ui_set_class("ergo-dock", "ergo-dock-hidden", false)
+        ui_set_class("ergo-win", "ergo-win-expanded", false)
+        ui_set_text("ergo-dock-state", "Always visible")
     end
 end
 
@@ -114,12 +137,25 @@ local function apply_night_ui(val)
     if level < 0 then level = 0 end
     if level > 100 then level = 100 end
     night_light = level
-    if level > 0 then
+    local on = (level > 0)
+    if on then
         ui_set_checked("sw-night", true)
         ui_set_text("night-pref-desc", "Warm screen tint is on")
+        ui_set_class("ergo-stage", "ergo-day", false)
+        ui_set_class("ergo-stage", "ergo-night", true)
+        ui_set_class("ergo-win", "ergo-win-warm", true)
+        ui_set_class("ergo-win-hdr", "ergo-win-hdr-warm", true)
+        ui_set_class("ergo-temp-pill", "ergo-temp-pill-warm", true)
+        ui_set_text("ergo-temp-pill", "Night Light · Warm")
     else
         ui_set_checked("sw-night", false)
         ui_set_text("night-pref-desc", "Use warmer colors in the evening")
+        ui_set_class("ergo-stage", "ergo-night", false)
+        ui_set_class("ergo-stage", "ergo-day", true)
+        ui_set_class("ergo-win", "ergo-win-warm", false)
+        ui_set_class("ergo-win-hdr", "ergo-win-hdr-warm", false)
+        ui_set_class("ergo-temp-pill", "ergo-temp-pill-warm", false)
+        ui_set_text("ergo-temp-pill", "Daylight")
     end
 end
 
@@ -323,6 +359,9 @@ function on_prefs_changed()
     sync_appearance_from_desktop()
 end
 
--- Sync hardware summary and live desktop theme/accent/scale/prefs at startup
+-- Initialize live preview defaults, then sync live desktop theme/accent/scale/prefs
+apply_scale_ui(current_scale_idx)
+apply_dock_ui(dock_intellihide)
+apply_night_ui(night_light)
 sync_appearance_from_desktop()
 update_chrome()
