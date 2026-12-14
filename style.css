@@ -106,6 +106,7 @@ header-bar.flat {
 }
 
 .style-card:hover {
+    background: @tab-hover-bg;
     border: 1pt @border-strong;
 }
 
@@ -153,7 +154,7 @@ header-bar.flat {
 }
 
 .swatch-ring:hover {
-    border: 2pt @border-subtle;
+    border: 2pt @border-strong;
 }
 
 .swatch-ring-active,
@@ -168,7 +169,7 @@ header-bar.flat {
     width: 24pt;
     height: 24pt;
     border-radius: 12pt;
-    border: 1pt rgba(0, 0, 0, 0.28);
+    border: 1pt @border-subtle;
     inner-highlight: none;
     shadow: 0pt 1pt 2pt @shadow-subtle;
 }
