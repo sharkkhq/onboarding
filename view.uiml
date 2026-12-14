@@ -18,12 +18,12 @@
                         <box class="feature-pill">
                             <icon name="preferences-desktop" size="24"/>
                             <label class="feature-title centered">Top Bar</label>
-                            <label class="caption centered">Apps, clock, and quick settings</label>
+                            <label class="caption centered">Apps, clock &amp; settings</label>
                         </box>
                         <box class="feature-pill">
                             <icon name="multitasking-view" size="24"/>
                             <label class="feature-title centered">Dock</label>
-                            <label class="caption centered">Quick access to your apps</label>
+                            <label class="caption centered">Pinned &amp; running apps</label>
                         </box>
                         <box class="feature-pill">
                             <icon name="system-software-install" size="24"/>
