@@ -1,6 +1,6 @@
 name = "Welcome"
 identifier = "ruby.onboarding"
-summary = "First-run welcome and personalization assistant for Ruby OS"
+summary = "Welcome and setup assistant for Ruby"
 category = "System"
 runtime = "kahlua"
 entry = "main.lua"

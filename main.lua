@@ -16,10 +16,10 @@ local accent_names = {
 
 local scale_q16_vals = { 65536, 81920, 98304, 131072 }
 local scale_labels = {
-    "100% (1.0x)",
-    "125% (1.25x)",
-    "150% (1.5x)",
-    "200% (2.0x)"
+    "100%",
+    "125%",
+    "150%",
+    "200%"
 }
 local scale_badges = { "1.0x", "1.25x", "1.5x", "2.0x" }
 
@@ -90,9 +90,9 @@ local function apply_scale_ui(idx)
         ui_set_class("scale-" .. tostring(i), "scale-active", i == idx)
     end
     current_scale_idx = idx
-    local lbl = scale_labels[idx + 1] or "100% (1.0x)"
+    local lbl = scale_labels[idx + 1] or "100%"
     local bdg = scale_badges[idx + 1] or "1.0x"
-    ui_set_text("scale-preview-lbl", "Active scale: " .. lbl .. " — Inter & VEX v1 vectors")
+    ui_set_text("scale-preview-lbl", "Display scale: " .. lbl)
     ui_set_text("scale-badge", bdg)
 end
 
@@ -101,11 +101,11 @@ local function apply_dock_ui(val)
     if enabled then
         dock_intellihide = 1
         ui_set_checked("sw-dock", true)
-        ui_set_text("dock-pref-desc", "Pelipper glides out of the way when windows overlap it")
+        ui_set_text("dock-pref-desc", "Automatically hide the dock when a window overlaps it")
     else
         dock_intellihide = 0
         ui_set_checked("sw-dock", false)
-        ui_set_text("dock-pref-desc", "Pelipper always stays visible along the bottom edge")
+        ui_set_text("dock-pref-desc", "Keep the dock visible along the bottom edge")
     end
 end
 
@@ -116,10 +116,10 @@ local function apply_night_ui(val)
     night_light = level
     if level > 0 then
         ui_set_checked("sw-night", true)
-        ui_set_text("night-pref-desc", "Night Light active — warm color temperature applied")
+        ui_set_text("night-pref-desc", "Warm screen tint is on")
     else
         ui_set_checked("sw-night", false)
-        ui_set_text("night-pref-desc", "Subtle warm color balance for late-night comfort")
+        ui_set_text("night-pref-desc", "Use warmer colors in the evening")
     end
 end
 
@@ -297,9 +297,6 @@ local function sync_appearance_from_desktop()
     local info = ui_sys_info()
     if info == nil then
         return
-    end
-    if info.summary ~= nil then
-        ui_set_text("sys-readout", tostring(info.summary))
     end
     if info.theme ~= nil then
         apply_theme_ui(info.theme)

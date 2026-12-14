@@ -11,24 +11,24 @@
                     <vector src="icon.vex" width="64" height="64"/>
                     <label class="title-1 centered">Welcome to Ruby</label>
                     <box class="copy-block">
-                        <label class="subtitle centered">A calm, fast desktop running on Emerald Desktop.</label>
+                        <label class="subtitle centered">A calm, fast desktop designed for focus.</label>
                         <label class="subtitle centered">Tailor your style, display scale, and dock in a few quick steps.</label>
                     </box>
                     <box class="row feature-row">
                         <box class="feature-pill">
                             <icon name="preferences-desktop" size="24"/>
-                            <label class="feature-title centered">Wingull</label>
-                            <label class="caption centered">Dynamic top bar</label>
+                            <label class="feature-title centered">Top Bar</label>
+                            <label class="caption centered">Apps, clock, and quick settings</label>
                         </box>
                         <box class="feature-pill">
                             <icon name="multitasking-view" size="24"/>
-                            <label class="feature-title centered">Pelipper</label>
-                            <label class="caption centered">Floating dock</label>
+                            <label class="feature-title centered">Dock</label>
+                            <label class="caption centered">Quick access to your apps</label>
                         </box>
                         <box class="feature-pill">
                             <icon name="system-software-install" size="24"/>
-                            <label class="feature-title centered">.app Bundles</label>
-                            <label class="caption centered">Isolated jobs</label>
+                            <label class="feature-title centered">Apps</label>
+                            <label class="caption centered">Sandboxed by default</label>
                         </box>
                     </box>
                 </box>
@@ -36,7 +36,7 @@
                 <!-- Page 2: Choose Your Look -->
                 <box id="page-2" class="wizard-page">
                     <label class="title-1 centered">Choose Your Look</label>
-                    <label class="subtitle centered">Pick a light or dark appearance and an Aqua accent color.</label>
+                    <label class="subtitle centered">Pick a light or dark style and your favorite accent color.</label>
 
                     <box class="row style-cards">
                         <box id="card-light" class="style-card style-card-active clickable" on-click="on_style_light">
@@ -79,7 +79,7 @@
                                     <box class="thumb-app thumb-app-pink"/>
                                 </box>
                             </box>
-                            <label class="style-card-title centered">Default</label>
+                            <label class="style-card-title centered">Light</label>
                         </box>
 
                         <box id="card-dark" class="style-card clickable" on-click="on_style_dark">
@@ -177,7 +177,7 @@
                 <box id="page-3" class="wizard-page">
                     <icon name="preferences-desktop-display" size="64"/>
                     <label class="title-1 centered">Display &amp; Scale</label>
-                    <label id="sys-readout" class="subtitle centered">Live Q16.16 pixel-snapped Retina scaling across every window.</label>
+                    <label id="sys-readout" class="subtitle centered">Choose how large text and controls appear on screen.</label>
 
                     <box class="row scale-row">
                         <button id="scale-0" class="scale-btn scale-active" on-click="on_scale_100">100%</button>
@@ -190,21 +190,20 @@
                         <box class="row spaced">
                             <icon name="applications-system" size="28"/>
                             <box class="tight grow-col">
-                                <label class="title-3">Crisp Retina Typography</label>
-                                <label id="scale-preview-lbl" class="caption">Active scale: 100% (1.0x) — Inter &amp; VEX v1 vectors</label>
+                                <label class="title-3">Preview</label>
+                                <label id="scale-preview-lbl" class="caption">Display scale: 100%</label>
                             </box>
                             <label id="scale-badge" class="badge">1.0x</label>
                         </box>
                     </box>
                 </box>
 
-                <!-- Page 4: Apps & Ergonomics -->
+                <!-- Page 4: Dock & Night Light -->
                 <box id="page-4" class="wizard-page wizard-page-ergo">
                     <icon name="system-software-install" size="48"/>
-                    <label class="title-1 centered">Apps &amp; Ergonomics</label>
+                    <label class="title-1 centered">Dock &amp; Night Light</label>
                     <box class="copy-block">
-                        <label class="subtitle centered">Drop any .app bundle into /Applications/ to install, or drag onto Pelipper to pin.</label>
-                        <label class="subtitle centered">Every app runs in an isolated Job with explicit least-privilege permissions.</label>
+                        <label class="subtitle centered">Drag apps to the dock to pin them, and adjust comfort settings below.</label>
                     </box>
 
                     <box class="night-banner">
@@ -212,19 +211,19 @@
                             <icon name="weather-clear-night-symbolic" size="22"/>
                         </box>
                         <box class="tight grow-col">
-                            <label class="night-banner-title">Warm Sunset Color Balance</label>
-                            <label class="night-banner-sub">Gently shifts display warmth from 6500K daylight to 4200K evening comfort</label>
+                            <label class="night-banner-title">Evening Comfort</label>
+                            <label class="night-banner-sub">Uses warmer colors to reduce eye strain at night</label>
                         </box>
                         <box class="night-temp-pill">
-                            <label class="night-temp-text">4200K</label>
+                            <label class="night-temp-text">Warm</label>
                         </box>
                     </box>
 
                     <box class="prefs-card">
                         <box class="row between prefs-row">
                             <box class="tight grow-col">
-                                <label class="title-3">Auto-hide Dock on Overlap</label>
-                                <label id="dock-pref-desc" class="caption">Pelipper glides out of the way when windows overlap it</label>
+                                <label class="title-3">Auto-hide Dock</label>
+                                <label id="dock-pref-desc" class="caption">Automatically hide the dock when a window overlaps it</label>
                             </box>
                             <switch id="sw-dock" checked="true" on-toggle="on_toggle_dock"/>
                         </box>
@@ -232,7 +231,7 @@
                         <box class="row between prefs-row">
                             <box class="tight grow-col">
                                 <label class="title-3">Night Light</label>
-                                <label id="night-pref-desc" class="caption">Subtle warm color balance for late-night comfort</label>
+                                <label id="night-pref-desc" class="caption">Use warmer colors in the evening</label>
                             </box>
                             <switch id="sw-night" on-toggle="on_toggle_night"/>
                         </box>
@@ -246,24 +245,24 @@
                     </box>
                     <box class="copy-block">
                         <label class="title-1 centered">Ready to Go</label>
-                        <label class="subtitle centered">Preferences saved to /Settings/desktop.toml.</label>
-                        <label class="subtitle centered">Revisit them anytime in System Settings:</label>
+                        <label class="subtitle centered">Your preferences have been saved.</label>
+                        <label class="subtitle centered">You can change them anytime in Settings:</label>
                     </box>
 
                     <box class="discovery-card">
                         <box class="row discovery-row">
                             <icon name="view-grid-symbolic" size="16"/>
-                            <label class="discovery-text">From the Applications menu or by searching for settings</label>
+                            <label class="discovery-text">Open Settings from the Applications menu</label>
                         </box>
                         <box class="discovery-divider"/>
                         <box class="row discovery-row">
                             <icon name="preferences-system-symbolic" size="16"/>
-                            <label class="discovery-text">From Quick Settings in the top Wingull bar</label>
+                            <label class="discovery-text">Open Quick Settings from the top bar</label>
                         </box>
                         <box class="discovery-divider"/>
                         <box class="row discovery-row">
                             <icon name="input-mouse-symbolic" size="16"/>
-                            <label class="discovery-text">By secondary-clicking anywhere on the desktop wallpaper</label>
+                            <label class="discovery-text">Right-click anywhere on the desktop</label>
                         </box>
                     </box>
 
@@ -285,7 +284,7 @@
                     <box id="dot-1" class="dot dot-active clickable" tooltip="Welcome" on-click="on_dot_1"/>
                     <box id="dot-2" class="dot clickable" tooltip="Choose Your Look" on-click="on_dot_2"/>
                     <box id="dot-3" class="dot clickable" tooltip="Display &amp; Scale" on-click="on_dot_3"/>
-                    <box id="dot-4" class="dot clickable" tooltip="Apps &amp; Ergonomics" on-click="on_dot_4"/>
+                    <box id="dot-4" class="dot clickable" tooltip="Dock &amp; Night Light" on-click="on_dot_4"/>
                     <box id="dot-5" class="dot clickable" tooltip="Ready to Go" on-click="on_dot_5"/>
                 </box>
 
