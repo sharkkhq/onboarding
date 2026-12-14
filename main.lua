@@ -15,6 +15,7 @@ local accent_names = {
 }
 
 local scale_q16_vals = { 65536, 81920, 98304, 131072 }
+local scale_pcts = { 100, 125, 150, 200 }
 local scale_labels = {
     "100%",
     "125%",
@@ -22,14 +23,84 @@ local scale_labels = {
     "200%"
 }
 local scale_badges = { "1.0x", "1.25x", "1.5x", "2.0x" }
-local scale_classes = { "sc-100", "sc-125", "sc-150", "sc-200" }
-local scale_demo_ids = {
-    "scale-demo-win",
-    "scale-demo-hdr",
-    "scale-demo-title",
-    "scale-demo-body",
-    "scale-demo-btn"
-}
+
+local WP_LIGHT = "/System/Wallpapers/default_light.png"
+local WP_DARK  = "/System/Wallpapers/default_dark.png"
+local ergo_wp_theme = -1
+
+local function theme_name()
+    return (current_theme == 1) and "dark" or "light"
+end
+
+local function update_style_previews()
+    if ui_set_preview == nil then
+        return
+    end
+    ui_set_preview("onb-light-cv", {
+        scene = "style",
+        theme = "light",
+        accent = current_accent
+    })
+    ui_set_preview("onb-dark-cv", {
+        scene = "style",
+        theme = "dark",
+        accent = current_accent
+    })
+end
+
+local function update_scale_preview()
+    if ui_set_preview == nil then
+        return
+    end
+    local scale_pct = scale_pcts[current_scale_idx + 1] or 100
+    ui_set_preview("onb-scale-cv", {
+        scene = "scale",
+        show_bezel = true,
+        theme = theme_name(),
+        accent = current_accent,
+        display_scale = scale_pct
+    })
+end
+
+local function update_ergo_wallpaper()
+    if ui_load_media == nil then
+        return
+    end
+    if ergo_wp_theme == current_theme then
+        return
+    end
+    ergo_wp_theme = current_theme
+    local wp_path = (current_theme == 1) and WP_DARK or WP_LIGHT
+    ui_load_media("onb-ergo-cv", wp_path, 560, 264, "cover")
+end
+
+local function update_ergo_preview()
+    if ui_set_preview == nil then
+        return
+    end
+    local nl_level = 0
+    if night_light > 0 then
+        nl_level = (night_light == 1) and 55 or night_light
+    end
+    ui_set_preview("onb-ergo-cv", {
+        scene = "dock",
+        theme = theme_name(),
+        accent = current_accent,
+        dock_intellihide = (dock_intellihide == 1),
+        night_light_level = nl_level,
+        panel_transparent = true,
+        dock_show_ws = true,
+        animate = true
+    })
+end
+
+local function load_style_wallpapers()
+    if ui_load_media == nil then
+        return
+    end
+    ui_load_media("onb-light-cv", WP_LIGHT, 360, 210, "cover")
+    ui_load_media("onb-dark-cv", WP_DARK, 360, 210, "cover")
+end
 
 local function update_chrome()
     ui_set_active("wizard-stack", "page-" .. tostring(current_page))
@@ -74,6 +145,9 @@ local function apply_theme_ui(t)
     current_theme = t
     ui_set_class("card-light", "style-card-active", t == 0)
     ui_set_class("card-dark", "style-card-active", t == 1)
+    update_scale_preview()
+    update_ergo_wallpaper()
+    update_ergo_preview()
 end
 
 local function apply_accent_ui(idx, accent_name)
@@ -88,6 +162,9 @@ local function apply_accent_ui(idx, accent_name)
     current_accent = idx
     local name = (accent_name ~= nil and accent_name ~= "") and accent_name or (accent_names[idx + 1] or "Blue")
     ui_set_text("accent-readout", "Accent Color: " .. name)
+    update_style_previews()
+    update_scale_preview()
+    update_ergo_preview()
 end
 
 local function apply_scale_ui(idx)
@@ -100,17 +177,9 @@ local function apply_scale_ui(idx)
     current_scale_idx = idx
     local lbl = scale_labels[idx + 1] or "100%"
     local bdg = scale_badges[idx + 1] or "1.0x"
-    local active_cls = scale_classes[idx + 1] or "sc-100"
     ui_set_text("scale-preview-lbl", lbl)
     ui_set_text("scale-badge", bdg)
-
-    for j = 1, #scale_demo_ids do
-        local node_id = scale_demo_ids[j]
-        for k = 1, #scale_classes do
-            ui_set_class(node_id, scale_classes[k], false)
-        end
-        ui_set_class(node_id, active_cls, true)
-    end
+    update_scale_preview()
 end
 
 local function apply_dock_ui(val)
@@ -119,17 +188,12 @@ local function apply_dock_ui(val)
         dock_intellihide = 1
         ui_set_checked("sw-dock", true)
         ui_set_text("dock-pref-desc", "Automatically hide the dock when a window overlaps it")
-        ui_set_class("ergo-dock", "ergo-dock-hidden", true)
-        ui_set_class("ergo-win", "ergo-win-expanded", true)
-        ui_set_text("ergo-dock-state", "Auto-hides")
     else
         dock_intellihide = 0
         ui_set_checked("sw-dock", false)
         ui_set_text("dock-pref-desc", "Keep the dock visible along the bottom edge")
-        ui_set_class("ergo-dock", "ergo-dock-hidden", false)
-        ui_set_class("ergo-win", "ergo-win-expanded", false)
-        ui_set_text("ergo-dock-state", "Always visible")
     end
+    update_ergo_preview()
 end
 
 local function apply_night_ui(val)
@@ -141,22 +205,11 @@ local function apply_night_ui(val)
     if on then
         ui_set_checked("sw-night", true)
         ui_set_text("night-pref-desc", "Warm screen tint is on")
-        ui_set_class("ergo-stage", "ergo-day", false)
-        ui_set_class("ergo-stage", "ergo-night", true)
-        ui_set_class("ergo-win", "ergo-win-warm", true)
-        ui_set_class("ergo-win-hdr", "ergo-win-hdr-warm", true)
-        ui_set_class("ergo-temp-pill", "ergo-temp-pill-warm", true)
-        ui_set_text("ergo-temp-pill", "Night Light · Warm")
     else
         ui_set_checked("sw-night", false)
         ui_set_text("night-pref-desc", "Use warmer colors in the evening")
-        ui_set_class("ergo-stage", "ergo-night", false)
-        ui_set_class("ergo-stage", "ergo-day", true)
-        ui_set_class("ergo-win", "ergo-win-warm", false)
-        ui_set_class("ergo-win-hdr", "ergo-win-hdr-warm", false)
-        ui_set_class("ergo-temp-pill", "ergo-temp-pill-warm", false)
-        ui_set_text("ergo-temp-pill", "Daylight")
     end
+    update_ergo_preview()
 end
 
 -- Radio / Toggle write guards prevent redundant IPC & external-sync feedback loops
@@ -268,7 +321,7 @@ function on_toggle_night(checked)
     if (checked and cur_on) or ((not checked) and (not cur_on)) then
         return
     end
-    local next_val = checked and 50 or 0
+    local next_val = checked and 55 or 0
     apply_night_ui(next_val)
     ui_set_prefs(night_light, -1, -1, -1, -1, -1)
 end
@@ -359,7 +412,10 @@ function on_prefs_changed()
     sync_appearance_from_desktop()
 end
 
--- Initialize live preview defaults, then sync live desktop theme/accent/scale/prefs
+-- Initialize live preview canvases & wallpapers, then sync live desktop theme/accent/scale/prefs
+load_style_wallpapers()
+update_style_previews()
+apply_theme_ui(current_theme)
 apply_scale_ui(current_scale_idx)
 apply_dock_ui(dock_intellihide)
 apply_night_ui(night_light)
