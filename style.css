@@ -97,7 +97,7 @@ header-bar.flat {
     align: center;
     padding: 9pt 10pt 7pt 10pt;
     gap: 6pt;
-    width: 210pt;
+    width: 254pt;
     background: @view-bg;
     border: 1pt @border-subtle;
     border-radius: 9pt;
@@ -121,8 +121,8 @@ header-bar.flat {
 }
 
 .style-preview-cv {
-    width: 186pt;
-    height: 106pt;
+    width: 232pt;
+    height: 145pt;
     border-radius: 6pt;
     border: 1pt @border-subtle;
 }
@@ -220,7 +220,7 @@ header-bar.flat {
 
 .wizard-page-scale {
     padding: 8pt 36pt 10pt 36pt;
-    gap: 10pt;
+    gap: 8pt;
 }
 
 .scale-row {
@@ -270,7 +270,7 @@ button.scale-btn.scale-active:active {
 
 .onb-scale-cv {
     width: 460pt;
-    height: 132pt;
+    height: 152pt;
 }
 
 /* ---- Page 4 Apps & Ergonomics ---- */
@@ -282,7 +282,7 @@ button.scale-btn.scale-active:active {
 
 .onb-ergo-cv {
     width: 472pt;
-    height: 132pt;
+    height: 144pt;
     border-radius: 8pt;
     border: 1pt @border-subtle;
 }
@@ -299,7 +299,7 @@ button.scale-btn.scale-active:active {
 }
 
 .prefs-row {
-    padding: 10pt 16pt;
+    padding: 8pt 14pt;
     gap: 12pt;
 }
 

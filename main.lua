@@ -7,6 +7,8 @@ local current_accent = 0
 local current_scale_idx = 0
 local dock_intellihide = 1
 local night_light = 0
+local win_ctrl_side = 0
+local win_ctrl_order = 0
 local skipped_from_p1 = false
 
 local accent_names = {
@@ -39,12 +41,16 @@ local function update_style_previews()
     ui_set_preview("onb-light-cv", {
         scene = "style",
         theme = "light",
-        accent = current_accent
+        accent = current_accent,
+        win_btn_side = win_ctrl_side,
+        win_btn_order = win_ctrl_order
     })
     ui_set_preview("onb-dark-cv", {
         scene = "style",
         theme = "dark",
-        accent = current_accent
+        accent = current_accent,
+        win_btn_side = win_ctrl_side,
+        win_btn_order = win_ctrl_order
     })
 end
 
@@ -58,7 +64,9 @@ local function update_scale_preview()
         show_bezel = true,
         theme = theme_name(),
         accent = current_accent,
-        display_scale = scale_pct
+        display_scale = scale_pct,
+        win_btn_side = win_ctrl_side,
+        win_btn_order = win_ctrl_order
     })
 end
 
@@ -90,7 +98,9 @@ local function update_ergo_preview()
         night_light_level = nl_level,
         panel_transparent = true,
         dock_show_ws = true,
-        animate = true
+        animate = true,
+        win_btn_side = win_ctrl_side,
+        win_btn_order = win_ctrl_order
     })
 end
 
@@ -387,6 +397,14 @@ local function sync_appearance_from_desktop()
     if info == nil then
         return
     end
+    local next_side = (info.win_ctrl_side == 1) and 1 or 0
+    local next_order = info.win_ctrl_order or 0
+    if next_order < 0 or next_order > 5 then
+        next_order = 0
+    end
+    local ctrl_changed = (next_side ~= win_ctrl_side) or (next_order ~= win_ctrl_order)
+    win_ctrl_side = next_side
+    win_ctrl_order = next_order
     if info.theme ~= nil then
         apply_theme_ui(info.theme)
     end
@@ -401,6 +419,11 @@ local function sync_appearance_from_desktop()
     end
     if info.night_light ~= nil then
         apply_night_ui(info.night_light)
+    end
+    if ctrl_changed then
+        update_style_previews()
+        update_scale_preview()
+        update_ergo_preview()
     end
 end
 

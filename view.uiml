@@ -99,7 +99,7 @@
 
                 <!-- Page 3: Display & Scale -->
                 <box id="page-3" class="wizard-page wizard-page-scale">
-                    <icon name="preferences-desktop-display" size="48"/>
+                    <icon name="preferences-desktop-display" size="40"/>
                     <label class="title-1 centered">Display &amp; Scale</label>
                     <label id="sys-readout" class="subtitle centered">Choose how large text and controls appear on screen.</label>
 
@@ -124,7 +124,7 @@
 
                 <!-- Page 4: Dock & Night Light -->
                 <box id="page-4" class="wizard-page wizard-page-ergo">
-                    <icon name="system-software-install" size="40"/>
+                    <icon name="system-software-install" size="36"/>
                     <label class="title-1 centered">Dock &amp; Night Light</label>
                     <box class="copy-block">
                         <label class="subtitle centered">Drag apps to the dock to pin them, and adjust comfort settings below.</label>
